@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявление на увольнение</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .date {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <p>Директору <span th:text="${company.name}">название компании</span></p>
+        <p>от <span th:text="${employee.fullName}">ФИО сотрудника</span></p>
+        <p>должность: <span th:text="${employee.position}">должность</span></p>
+        <p>отдел: <span th:text="${employee.department}">отдел</span></p>
+    </div>
+
+    <div class="date">
+        <p th:text="${document.date}">дата</p>
+    </div>
+
+    <div class="content">
+        <h3 style="text-align: center;">ЗАЯВЛЕНИЕ</h3>
+
+        <p>Прошу уволить меня с занимаемой должности
+           <span th:text="${resignation.requestedDate}">дата увольнения</span>
+           <span th:text="${resignation.reason ?: 'по собственному желанию'}">причина увольнения</span>.</p>
+
+        <div th:if="${resignation.reason}">
+            <p>Причина: <span th:text="${resignation.reason}">причина</span></p>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                <p>Дата подачи заявления:</p>
+                <p th:text="${document.date}">дата</p>
+            </div>
+
+            <div>
+                <p>Подпись: _________________</p>
+                <p th:text="${employee.fullName}">ФИО сотрудника</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

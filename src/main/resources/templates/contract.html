@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Трудовой договор</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .section {
+            margin: 20px 0;
+        }
+        .signature-block {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>ТРУДОВОЙ ДОГОВОР</h2>
+        <p>№ <span th:text="${document.number}">CTR-2024-0001</span> от <span th:text="${document.date}">01.01.2024</span></p>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h3>1. СТОРОНЫ ДОГОВОРА</h3>
+            <p><strong>Работодатель:</strong> <span th:text="${company.name}">Название компании</span></p>
+            <p>БИН: <span th:text="${company.bin}">123456789012</span></p>
+            <p>Адрес: <span th:text="${company.address}">Адрес компании</span></p>
+
+            <p><strong>Работник:</strong> <span th:text="${employee.fullName}">ФИО сотрудника</span></p>
+            <p>ИИН: <span th:text="${employee.iin}">123456789012</span></p>
+        </div>
+
+        <div class="section">
+            <h3>2. ПРЕДМЕТ ДОГОВОРА</h3>
+            <p>Работник принимается на должность <strong th:text="${employee.position}">должность</strong>
+               в <span th:text="${employee.department}">отдел</span>.</p>
+
+            <p>Дата начала работы: <span th:text="${contract.effectiveFrom}">дата начала</span></p>
+
+            <div th:if="${contract.effectiveTo}">
+                <p>Договор заключен до: <span th:text="${contract.effectiveTo}">дата окончания</span></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>3. ОПЛАТА ТРУДА</h3>
+            <p>Оклад работника составляет: <span th:text="${employee.salaryBase}">0</span> <span th:text="${employee.salaryCurrency}">KZT</span> в месяц.</p>
+            <p>Выплата заработной платы производится не реже двух раз в месяц.</p>
+        </div>
+
+        <div class="section">
+            <h3>4. РЕЖИМ РАБОТЫ</h3>
+            <p>Режим работы: <span th:text="${employee.workSchedule ?: 'Пн-Пт 9:00-18:00'}">график работы</span></p>
+        </div>
+
+        <div class="section">
+            <h3>5. ПРАВА И ОБЯЗАННОСТИ СТОРОН</h3>
+            <p>Права и обязанности сторон определяются трудовым законодательством Республики Казахстан.</p>
+        </div>
+    </div>
+
+    <div class="signature-block">
+        <div>
+            <p><strong>Работодатель:</strong></p>
+            <p>_________________</p>
+            <p>М.П.</p>
+        </div>
+
+        <div>
+            <p><strong>Работник:</strong></p>
+            <p>_________________</p>
+            <p th:text="${employee.fullName}">ФИО работника</p>
+        </div>
+    </div>
+</body>
+</html>
+

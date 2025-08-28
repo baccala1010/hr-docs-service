@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: hr-docs-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hr_docs
+    username: ${DB_USERNAME:hr_user}
+    password: ${DB_PASSWORD:hr_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:mySecretKey123456789012345678901234567890}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: ${MINIO_BUCKET:hr-documents}
+
+company:
+  name: "ООО 'Компания'"
+  bin: "123456789012"
+  address: "г. Алматы, ул. Примерная, д. 1"
+
+documents:
+  numbering:
+    certificate-pattern: "CERT-{yyyyMMdd}-{seq}"
+    contract-pattern: "CTR-{yyyy}-{seq}"
+    order-pattern: "ORD-{yyyy}-{seq}"
+    nda-pattern: "NDA-{yyyy}-{seq}"
+    resignation-pattern: "RSN-{yyyy}-{seq}"
+
+logging:
+  level:
+    com.example.hrds: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs
+  swagger-ui:
+    path: /swagger-ui
+    operationsSorter: method
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/hr_docs
+    username: ${DB_USERNAME:hr_user}
+    password: ${DB_PASSWORD:hr_password}
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://minio:9000}
+
+server:
+  port: 8080
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false

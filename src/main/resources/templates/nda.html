@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Соглашение о неразглашении</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .section {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>СОГЛАШЕНИЕ О НЕРАЗГЛАШЕНИИ</h2>
+        <p>№ <span th:text="${document.number}">NDA-2024-0001</span> от <span th:text="${document.date}">01.01.2024</span></p>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <p><span th:text="${employee.fullName}">ФИО сотрудника</span> обязуется не разглашать конфиденциальную информацию,
+               полученную в ходе трудовой деятельности в <span th:text="${company.name}">название компании</span>.</p>
+        </div>
+
+        <div class="section">
+            <h3>1. ПРЕДМЕТ СОГЛАШЕНИЯ</h3>
+            <p>Настоящее соглашение регулирует порядок обращения с конфиденциальной информацией компании.</p>
+        </div>
+
+        <div class="section">
+            <h3>2. ОБЯЗАТЕЛЬСТВА</h3>
+            <p>Сотрудник обязуется:</p>
+            <ul>
+                <li>Не разглашать конфиденциальную информацию третьим лицам</li>
+                <li>Использовать информацию только в служебных целях</li>
+                <li>Принимать меры по защите конфиденциальной информации</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>3. ОТВЕТСТВЕННОСТЬ</h3>
+            <div th:if="${nda != null and nda.penalty}">
+                <p>За нарушение обязательств предусмотрен штраф в размере
+                   <span th:text="${nda.penalty}">0</span> <span th:text="${employee.salaryCurrency}">KZT</span>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                <p><strong>Компания:</strong></p>
+                <p>_________________</p>
+                <p>М.П.</p>
+            </div>
+
+            <div>
+                <p><strong>Сотрудник:</strong></p>
+                <p>_________________</p>
+                <p th:text="${employee.fullName}">ФИО сотрудника</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

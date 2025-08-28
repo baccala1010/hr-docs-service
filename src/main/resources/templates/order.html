@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Приказ</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div th:text="${company.name}">Название компании</div>
+        <h2>ПРИКАЗ</h2>
+        <p>№ <span th:text="${document.number}">ORD-2024-0001</span> от <span th:text="${document.date}">01.01.2024</span></p>
+    </div>
+
+    <div class="content">
+        <div th:switch="${order.type}">
+            <div th:case="'HIRE'">
+                <h3>О приеме на работу</h3>
+                <p>ПРИКАЗЫВАЮ:</p>
+                <p>Принять на работу <span th:text="${employee.fullName}">ФИО</span>
+                   на должность <span th:text="${employee.position}">должность</span>
+                   в <span th:text="${employee.department}">отдел</span>
+                   с <span th:text="${employee.hireDate}">дата приема</span>
+                   с окладом <span th:text="${employee.salaryBase}">оклад</span> <span th:text="${employee.salaryCurrency}">валюта</span>.</p>
+            </div>
+
+            <div th:case="'TRANSFER'">
+                <h3>О переводе</h3>
+                <p>ПРИКАЗЫВАЮ:</p>
+                <p>Перевести <span th:text="${employee.fullName}">ФИО</span>
+                   на должность <span th:text="${order.newPosition ?: employee.position}">новая должность</span>
+                   в <span th:text="${order.newDepartment ?: employee.department}">новый отдел</span>
+                   с <span th:text="${order.effectiveDate ?: document.date}">дата перевода</span>.</p>
+            </div>
+
+            <div th:case="'TERMINATION'">
+                <h3>Об увольнении</h3>
+                <p>ПРИКАЗЫВАЮ:</p>
+                <p>Уволить <span th:text="${employee.fullName}">ФИО</span>
+                   с должности <span th:text="${employee.position}">должность</span>
+                   <span th:text="${order.terminationDate ?: document.date}">дата увольнения</span>
+                   по причине: <span th:text="${order.reason ?: 'по собственному желанию'}">причина</span>.</p>
+            </div>
+
+            <div th:case="'VACATION'">
+                <h3>О предоставлении отпуска</h3>
+                <p>ПРИКАЗЫВАЮ:</p>
+                <p>Предоставить <span th:text="${employee.fullName}">ФИО</span>
+                   отпуск с <span th:text="${order.vacationStart}">начало отпуска</span>
+                   по <span th:text="${order.vacationEnd}">конец отпуска</span>
+                   продолжительностью <span th:text="${order.vacationDays}">дни</span> календарных дней.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <p>Основание: <span th:text="${order.basis ?: 'заявление сотрудника'}">основание</span></p>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+        <p>Директор</p>
+        <p>_________________</p>
+        <p>М.П.</p>
+    </div>
+</body>
+</html>
+
